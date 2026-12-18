@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest: #1f3d2b;
+  --color-forest-2: #2d5a40;
+  --color-sage: #dfe6d8;
+  --color-cream: #faf7f0;
+  --color-clay: #c97b4a;
+  --color-ink: #1c211d;
+  --color-muted: #5f6a61;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: #dfe6d8;
+    color: #1c211d;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.chapter-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 2px solid var(--color-forest);
+}
+
+.chapter-grid > article {
+  padding: 24px 18px;
+  border-bottom: 1px solid #ded7c7;
+}
+
+@media (min-width: 561px) {
+  .chapter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 941px) {
+  .chapter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chapter-grid > article {
+    padding: 28px 26px 30px 0;
+  }
+
+  .chapter-grid > article:not(:nth-child(3n + 1)) {
+    padding-left: 26px;
+    border-left: 1px solid #ded7c7;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 50;
+  transform: translateY(-150%);
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px 16px;
+  color: #1c211d;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid #1f3d2b;
+  outline-offset: 3px;
 }
